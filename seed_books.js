@@ -1,9 +1,46 @@
-const pool = require("./backend/src/config/db");
+const fs = require("fs");
+const path = require("path");
+const { Client } = require("./backend/node_modules/pg");
+require("./backend/node_modules/dotenv").config({
+  path: path.join(__dirname, "backend", ".env"),
+});
+
+async function ensureDatabaseExists() {
+  const dbName = process.env.DB_NAME || "TIM_KIEM_SACH";
+  const adminClient = new Client({
+    host: process.env.DB_HOST || "localhost",
+    port: process.env.DB_PORT || 5432,
+    database: "postgres",
+    user: process.env.DB_USER || "postgres",
+    password: String(process.env.DB_PASSWORD || ""),
+  });
+
+  try {
+    await adminClient.connect();
+    const res = await adminClient.query(
+      "SELECT 1 FROM pg_database WHERE datname = $1",
+      [dbName]
+    );
+    if (res.rowCount === 0) {
+      const safeDbName = dbName.replace(/"/g, '""');
+      await adminClient.query(`CREATE DATABASE "${safeDbName}"`);
+      console.log(`✅ Đã tự động tạo database "${dbName}"!`);
+    }
+  } finally {
+    await adminClient.end();
+  }
+}
 
 async function seedExpandedData() {
+  await ensureDatabaseExists();
+  const pool = require("./backend/src/config/db");
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
+
+    console.log("0. Khởi tạo Extension, Bảng và Index (nếu chưa có)...");
+    const schemaSql = fs.readFileSync(path.join(__dirname, "database.sql"), "utf8");
+    await client.query(schemaSql);
 
     console.log("1. Cập nhật Thể loại (Categories)...");
     const categories = [

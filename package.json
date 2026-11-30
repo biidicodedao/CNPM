@@ -4,6 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "setup": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "seed": "node seed_books.js",
+    "start": "node start.js",
     "test": "node --test backend/test/book.test.js",
     "test:python": "python -m unittest tests/test_book_search.py -v",
     "test:all": "npm test && npm run test:python"
