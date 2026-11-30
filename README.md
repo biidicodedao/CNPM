@@ -14,7 +14,7 @@
 |  2  | **Nguyễn Thị Kiều Trang** | 3120224153 | Database Designer / Dev    | Thiết kế CSDL chuẩn 3NF, cấu hình PostgreSQL `unaccent`, viết script & dữ liệu mẫu (40 sách, 25 tác giả, 7 thể loại)                      |   100%   |
 |  3  | **Lê Minh Quân**          | 3120224116 | Frontend Lead Developer    | Xây dựng ứng dụng React 18, giao diện UI, các component `SearchBar`, `BookList`, `BookCard`, `Pagination`                                 |   100%   |
 |  4  | **Nguyễn Phạm Tiến Dũng** | 3120224032 | Frontend & API Integration | Xây dựng `FilterBar` (lọc thể loại, tác giả, giá, sắp xếp), kết nối API (`bookApi.js`), tối ưu UX                                         |   100%   |
-|  5  | **Nguyễn Trần Thu Thắm**  | 102210005  | Business Analyst & QA      | Đặc tả User Stories & Acceptance Criteria, thiết kế bộ 66 Test Cases, kiểm thử và biên soạn báo cáo                                       |   100%   |
+|  5  | **Nguyễn Trần Thu Thắm**  | 3120224128 | Business Analyst & QA      | Đặc tả User Stories & Acceptance Criteria, thiết kế bộ 66 Test Cases, kiểm thử và biên soạn báo cáo                                       |   100%   |
 
 ---
 
@@ -80,7 +80,7 @@ CNPM/
 ### Yêu cầu môi trường
 
 - **Node.js** (>= 18)
-- **PostgreSQL** (>= 14) *(đang chạy dịch vụ)*
+- **PostgreSQL** (>= 14) _(đang chạy dịch vụ)_
 - **Python** (>= 3.8, tùy chọn nếu muốn chạy bộ kiểm thử `unittest`)
 
 ### Bước 1: Cấu hình mật khẩu PostgreSQL
@@ -96,7 +96,7 @@ DB_PASSWORD=mat_khau_postgres_cua_ban
 PORT=5000
 ```
 
-*(Không cần tạo database hay chạy SQL thủ công trong pgAdmin — script ở Bước 2 sẽ tự động làm hết!)*
+_(Không cần tạo database hay chạy SQL thủ công trong pgAdmin — script ở Bước 2 sẽ tự động làm hết!)_
 
 ### Bước 2: Cài đặt thư viện & Khởi tạo dữ liệu mẫu
 
