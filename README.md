@@ -1,0 +1,147 @@
+# 02_BS5_SearchBook — Module Tìm Kiếm Sách Trong Cửa Hàng Bán Sách Trực Tuyến
+
+> **Đồ án môn Công nghệ phần mềm**  
+> **Mã nhóm & Đề tài:** `02_BS5_SearchBook` (Nhóm 02)  
+> **Lớp học phần:** `24cntt1-2627`  
+> **Giảng viên hướng dẫn:** ThS. Vũ Thị Trà  
+
+---
+
+## 👥 Thành viên Nhóm 02
+
+| STT | Họ và tên | MSSV | Vai trò | Nhiệm vụ chính | Đóng góp |
+| :---: | :--- | :---: | :--- | :--- | :---: |
+| 1 | **Đinh Trịnh Ngọc Hưng** | 102210001 | Trưởng nhóm / Backend Lead | Quản lý chung, kiến trúc phân tầng Backend (Repository - Service - Controller - Route), thuật toán tìm kiếm & bảo mật chống SQL Injection | 100% |
+| 2 | **Nguyễn Thị Kiều Trang** | 102210002 | Database Designer / Dev | Thiết kế CSDL chuẩn 3NF, cấu hình PostgreSQL `unaccent`, viết script & dữ liệu mẫu (40 sách, 25 tác giả, 7 thể loại) | 100% |
+| 3 | **Lê Minh Quân** | 102210003 | Frontend Lead Developer | Xây dựng ứng dụng React 18, giao diện UI, các component `SearchBar`, `BookList`, `BookCard`, `Pagination` | 100% |
+| 4 | **Nguyễn Phạm Tiến Dũng** | 102210004 | Frontend & API Integration | Xây dựng `FilterBar` (lọc thể loại, tác giả, giá, sắp xếp), kết nối API (`bookApi.js`), tối ưu UX | 100% |
+| 5 | **Nguyễn Trần Thu Thắm** | 102210005 | Business Analyst & QA | Đặc tả User Stories & Acceptance Criteria, thiết kế bộ 66 Test Cases, kiểm thử và biên soạn báo cáo | 100% |
+
+---
+
+## ✨ Tính năng chính
+
+- **Tìm kiếm từ khóa thông minh:** Tìm kiếm theo tên sách, tên tác giả hoặc thể loại; hỗ trợ **tiếng Việt không dấu** (`unaccent`) và **không phân biệt chữ hoa/thường** (`ILIKE`).
+- **Lọc đa tiêu chí:** Lọc theo thể loại (`categoryId`), tác giả (`authorId`), và khoảng giá (`minPrice`, `maxPrice`).
+- **Sắp xếp linh hoạt:** Theo giá tăng/giảm dần (`price_asc`, `price_desc`) và theo tên sách A–Z / Z–A (`name_asc`, `name_desc`).
+- **Phân trang dữ liệu (Pagination):** Hỗ trợ tham số `page`, `limit` trả về đầy đủ metadata (`total`, `totalPages`).
+- **Bảo mật ứng dụng:** Sử dụng Parameterized Queries (`$1, $2...`) và Sort Whitelist để ngăn chặn hoàn toàn lỗ hổng SQL Injection.
+- **Giao diện trực quan:** Hiển thị ảnh bìa sách thực tế, xử lý tốt các trạng thái Loading, Empty State và Error State.
+
+---
+
+## 🛠️ Công nghệ sử dụng
+
+- **Frontend:** React 18, Vite, Vanilla CSS
+- **Backend:** Node.js, Express (v5), `pg` (node-postgres)
+- **Database:** PostgreSQL (kèm extension `unaccent`)
+- **Kiểm thử tự động:** Python Standard Library `unittest` (66 test cases) & Node.js Test Runner `node:test` (31 test cases)
+
+---
+
+## 📂 Cấu trúc thư mục
+
+```text
+CNPM/
+├── backend/
+│   ├── src/
+│   │   ├── config/          # Kết nối PostgreSQL (db.js)
+│   │   ├── controllers/     # Tiếp nhận request & trả response (book.controller.js)
+│   │   ├── middlewares/     # Xử lý lỗi tập trung (errorHandler.js)
+│   │   ├── repositories/    # Truy vấn SQL thuần & Parameterized Queries (book.repository.js)
+│   │   ├── routes/          # Định tuyến API (book.routes.js)
+│   │   ├── services/        # Xử lý nghiệp vụ & phân trang (book.service.js)
+│   │   └── app.js           # Cấu hình Express app
+│   ├── test/
+│   │   └── book.test.js     # 31 Unit Tests bằng Node.js Test Runner
+│   ├── .env.example         # Mẫu biến môi trường kết nối CSDL
+│   └── server.js            # Khởi chạy Backend server (Port 5000)
+├── frontend/
+│   ├── src/
+│   │   ├── components/      # SearchBar, FilterBar, BookList, BookCard, Pagination, EmptyState, ErrorState
+│   │   ├── pages/           # SearchPage.jsx
+│   │   ├── services/        # bookApi.js
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── index.html
+│   └── package.json
+├── tests/
+│   └── test_book_search.py  # 66 Integration/API Test Cases bằng Python unittest
+├── BAO_CAO_CNPM.md          # Tài liệu báo cáo phân tích, thiết kế & kết quả kiểm thử
+├── seed_books.js            # Script nạp 40 sách, 25 tác giả, 7 thể loại vào CSDL
+└── package.json
+```
+
+---
+
+## 🚀 Hướng dẫn cài đặt & chạy dự án
+
+### 1. Yêu cầu môi trường
+- **Node.js** (>= 18)
+- **PostgreSQL** (>= 14)
+- **Python** (>= 3.8, nếu chạy bộ kiểm thử `unittest`)
+
+### 2. Cấu hình Cơ sở dữ liệu & Biến môi trường
+1. Tạo database mới trong PostgreSQL (ví dụ: `TIM_KIEM_SACH`) và đảm bảo các bảng `category`, `author`, `book` đã được khởi tạo cùng extension `unaccent`:
+   ```sql
+   CREATE EXTENSION IF NOT EXISTS unaccent;
+   ```
+2. Tạo file `backend/.env` từ mẫu `backend/.env.example`:
+   ```env
+   DB_HOST=localhost
+   DB_PORT=5432
+   DB_NAME=TIM_KIEM_SACH
+   DB_USER=postgres
+   DB_PASSWORD=your_password
+   PORT=5000
+   ```
+
+### 3. Cài đặt thư viện & Nạp dữ liệu mẫu
+```bash
+# Cài đặt dependencies ở thư mục gốc, backend và frontend
+npm install
+npm --prefix backend install
+npm --prefix frontend install
+
+# Nạp dữ liệu mẫu (40 sách, 25 tác giả, 7 thể loại)
+node seed_books.js
+```
+
+### 4. Khởi chạy ứng dụng
+- **Chạy Backend** (mặc định tại `http://localhost:5000`):
+  ```bash
+  npm --prefix backend start
+  ```
+- **Chạy Frontend** (chế độ dev của Vite):
+  ```bash
+  npm --prefix frontend run dev
+  ```
+
+---
+
+## 📡 API Endpoints
+
+| Method | Endpoint | Mô tả |
+| :---: | :--- | :--- |
+| `GET` | `/api/health` | Kiểm tra trạng thái hoạt động của server |
+| `GET` | `/api/books/search` | Tìm kiếm, lọc, sắp xếp và phân trang danh sách sách (`q`, `categoryId`, `authorId`, `minPrice`, `maxPrice`, `sort`, `page`, `limit`) |
+| `GET` | `/api/books/categories` | Lấy danh sách toàn bộ thể loại |
+| `GET` | `/api/books/authors` | Lấy danh sách toàn bộ tác giả |
+
+---
+
+## 🧪 Chạy kiểm thử tự động (Automated Tests)
+
+- **Chạy 31 Unit Tests (Node.js `node:test`):**
+  ```bash
+  npm test
+  ```
+- **Chạy 66 Integration/API Tests (Python `unittest`)** *(yêu cầu Backend server đang chạy tại cổng `5000`)*:
+  ```bash
+  npm run test:python
+  ```
+
+---
+
+## 📄 Tài liệu báo cáo
+Xem chi tiết đặc tả yêu cầu, biểu đồ UML, thiết kế CSDL, tài liệu API và báo cáo kết quả 66 Test Cases tại file [`BAO_CAO_CNPM.md`](./BAO_CAO_CNPM.md).
