@@ -1,0 +1,10 @@
+{
+  "description": "Find books by title, author, or ISBN, then refine results by format, price, year, and rating. Compare editions and prices to choose the right read.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

@@ -1,22 +1,43 @@
 {
-  "name": "cnpm",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "02-bs5-searchbook",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
   "scripts": {
-    "setup": "npm install && npm --prefix backend install && npm --prefix frontend install",
-    "seed": "node seed_books.js",
-    "start": "node start.js",
-    "test": "node --test backend/test/book.test.js",
-    "test:python": "python -m unittest tests/test_book_search.py -v",
-    "test:all": "npm test && npm run test:python"
+    "dev": "node backend/startDev.js",
+    "dev:web": "vite",
+    "dev:api": "node backend/server.js",
+    "seed": "node backend/seed.js",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
+    "test": "vitest run",
+    "test:api": "node --test backend/test/api.test.js",
+    "test:watch": "vitest"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
   "dependencies": {
-    "cors": "^2.8.6",
-    "express": "^5.2.1"
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.21.0",
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/node": "^22.13.5",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "eslint": "^9.21.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "globals": "^16.0.0",
+    "jsdom": "^26.0.0",
+    "prettier": "^3.5.2",
+    "tailwindcss": "^4.0.9",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.25.0",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.7"
   }
 }
