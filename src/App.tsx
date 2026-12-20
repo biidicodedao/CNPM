@@ -1,4 +1,6 @@
-﻿export default function App() {
-  return <div className='p-6'>Khung dự án 02_BS5_SearchBook</div>
-}
+import BookSearchPage from './features/book-search/components/BookSearchPage'
 
+// Tệp App gốc chỉ đóng vai trò lắp ráp trang Tìm kiếm sách theo đúng quy tắc AGENTS.md
+export default function App() {
+  return <BookSearchPage />
+}
