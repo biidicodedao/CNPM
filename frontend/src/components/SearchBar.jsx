@@ -31,7 +31,7 @@ export default function SearchBar({
         <input
           type="text"
           className="search-input"
-          placeholder="Nhập tên sách, tác giả hoặc thể loại..."
+          placeholder="Nhập tên sách cần tìm..."
           value={keyword}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={handleKeyDown}

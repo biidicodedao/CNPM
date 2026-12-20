@@ -1,11 +1,3 @@
-"""
-BỘ KỊCH BẢN KIỂM THỬ TỰ ĐỘNG TOÀN DIỆN BẰNG PYTHON UNITTEST (66 TEST CASES)
-ĐỒ ÁN MÔN CÔNG NGHỆ PHẦN MỀM: MODULE TÌM KIẾM SÁCH
-MÃ NHÓM & ĐỀ TÀI: 02_BS5_SearchBook (Nhóm 02 - Lớp 24CNTT1-2627)
-Công cụ sử dụng: Python Standard Library `unittest`
-Chạy kiểm thử: python -m unittest tests/test_book_search.py -v
-"""
-
 import unittest
 import urllib.request
 import urllib.parse
@@ -55,10 +47,10 @@ class TestBookSearchComprehensive(unittest.TestCase):
     # ============================================================
     def test_tc01_search_it_clean_code(self):
         """TC-01: Tìm sách CNTT 'Clean Code'"""
-        status, data = self._request("/books/search", {"q": "Clean Code"})
+        status, data = self._request("/books/search", {"q": "Cle"})
         self.assertEqual(status, 200)
-        self.assertGreaterEqual(data["total"], 1)
-        self.assertTrue(any("Clean Code" in b["book_name"] for b in data["books"]))
+        self.assertGreaterEqual(data["total"], 2)
+        self.assertTrue(any("Cle" in b["book_name"] for b in data["books"]))
 
     def test_tc02_search_it_lap_trinh(self):
         """TC-02: Tìm từ khóa chung 'Lập trình'"""
@@ -180,27 +172,25 @@ class TestBookSearchComprehensive(unittest.TestCase):
         self.assertGreaterEqual(data["total"], 1)
         self.assertTrue(any("Cha Giàu Cha Nghèo" in b["book_name"] for b in data["books"]))
 
-    def test_tc20_unaccent_author_nguyen_nhat_anh(self):
-        """TC-20: Không dấu tên tác giả 'nguyen nhat anh'"""
+    def test_tc20_search_cle_title_only(self):
+        """TC-20: Tìm 'Cle' chỉ trả về sách có tên chứa 'Cle', không lẫn tác giả 'James Clear'"""
+        status, data = self._request("/books/search", {"q": "Cle"})
+        self.assertEqual(status, 200)
+        self.assertGreaterEqual(data["total"], 2)
+        for b in data["books"]:
+            self.assertIn("cle", b["book_name"].lower())
+
+    def test_tc21_unaccent_author_keyword_not_in_title(self):
+        """TC-21: Nhập tên tác giả 'nguyen nhat anh' vào ô tên sách không trả về kết quả"""
         status, data = self._request("/books/search", {"q": "nguyen nhat anh"})
         self.assertEqual(status, 200)
-        self.assertGreaterEqual(data["total"], 4)
-        for b in data["books"]:
-            self.assertEqual(b["author_name"], "Nguyễn Nhật Ánh")
+        self.assertEqual(data["total"], 0)
 
-    def test_tc21_unaccent_author_to_hoai(self):
-        """TC-21: Không dấu tên tác giả 'to hoai'"""
-        status, data = self._request("/books/search", {"q": "to hoai"})
-        self.assertEqual(status, 200)
-        self.assertGreaterEqual(data["total"], 3)
-        for b in data["books"]:
-            self.assertEqual(b["author_name"], "Tô Hoài")
-
-    def test_tc22_unaccent_category_cong_nghe_thong_tin(self):
-        """TC-22: Không dấu tên thể loại 'cong nghe thong tin'"""
+    def test_tc22_unaccent_category_keyword_not_in_title(self):
+        """TC-22: Nhập tên thể loại 'cong nghe thong tin' vào ô tên sách không trả về kết quả"""
         status, data = self._request("/books/search", {"q": "cong nghe thong tin"})
         self.assertEqual(status, 200)
-        self.assertGreaterEqual(data["total"], 7)
+        self.assertEqual(data["total"], 0)
 
     # ============================================================
     # NHÓM 3: KIỂM THỬ KHÔNG PHÂN BIỆT CHỮ HOA / CHỮ THƯỜNG

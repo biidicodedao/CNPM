@@ -1,5 +1,9 @@
 const pool = require("../config/db");
 
+function escapeLikePattern(value) {
+  return value.replace(/[\\%_]/g, "\\$&");
+}
+
 async function searchBooks({
   keyword,
   categoryId,
@@ -14,32 +18,31 @@ async function searchBooks({
   const values = [];
   let idx = 1;
 
-  // Điều kiện từ khóa (tùy chọn: hỗ trợ tìm kiếm cả có dấu và không dấu khi có keyword)
+  // Chỉ tìm từ khóa theo tên sách (tránh lẫn sang tên tác giả/thể loại vì đã có bộ lọc riêng)
   if (keyword && keyword.trim() !== "") {
-    conditions.push(
-      `(unaccent(b.book_name) ILIKE unaccent($${idx}) OR unaccent(a.author_name) ILIKE unaccent($${idx}) OR unaccent(c.category_name) ILIKE unaccent($${idx}))`,
-    );
-    values.push(`%${keyword.trim()}%`);
+    const escapedKeyword = escapeLikePattern(keyword.trim());
+    conditions.push(`unaccent(b.book_name) ILIKE unaccent($${idx}) ESCAPE '\\'`);
+    values.push(`%${escapedKeyword}%`);
     idx++;
   }
 
   // Điều kiện lọc (tùy chọn)
-  if (categoryId) {
+  if (categoryId !== null && categoryId !== undefined) {
     conditions.push(`b.category_id = $${idx}`);
     values.push(categoryId);
     idx++;
   }
-  if (authorId) {
+  if (authorId !== null && authorId !== undefined) {
     conditions.push(`b.author_id = $${idx}`);
     values.push(authorId);
     idx++;
   }
-  if (minPrice) {
+  if (minPrice !== null && minPrice !== undefined) {
     conditions.push(`b.price >= $${idx}`);
     values.push(minPrice);
     idx++;
   }
-  if (maxPrice) {
+  if (maxPrice !== null && maxPrice !== undefined) {
     conditions.push(`b.price <= $${idx}`);
     values.push(maxPrice);
     idx++;

@@ -71,16 +71,16 @@ describe("02_BS5_SearchBook - UNIT TEST SUITE: BOOK SEARCH MODULE", () => {
       assert.ok(res.books.some((b) => b.book_name.includes("Đắc Nhân Tâm")));
     });
 
-    test("TC-10: 'nguyen nhat anh' -> tìm thấy sách của Nguyễn Nhật Ánh", async () => {
-      const res = await bookService.searchBooks({ q: "nguyen nhat anh" });
-      assert.ok(res.total >= 4);
-      assert.ok(res.books.every((b) => b.author_name === "Nguyễn Nhật Ánh"));
+    test("TC-10: Tìm 'Cle' chỉ ra sách có tên chứa 'Cle' (không lẫn tác giả James Clear)", async () => {
+      const res = await bookService.searchBooks({ q: "Cle" });
+      assert.ok(res.total >= 2);
+      assert.ok(res.books.every((b) => b.book_name.toLowerCase().includes("cle")));
+      assert.ok(!res.books.some((b) => b.author_name === "James Clear" && !b.book_name.toLowerCase().includes("cle")));
     });
 
-    test("TC-11: 'to hoai' -> tìm thấy sách của Tô Hoài", async () => {
-      const res = await bookService.searchBooks({ q: "to hoai" });
-      assert.ok(res.total >= 3);
-      assert.ok(res.books.every((b) => b.author_name === "Tô Hoài"));
+    test("TC-11: Tìm tên tác giả 'nguyen nhat anh' qua ô tên sách không trả về sách", async () => {
+      const res = await bookService.searchBooks({ q: "nguyen nhat anh" });
+      assert.strictEqual(res.total, 0);
     });
   });
 
@@ -218,6 +218,29 @@ describe("02_BS5_SearchBook - UNIT TEST SUITE: BOOK SEARCH MODULE", () => {
     test("TC-31: getAuthors trả về đủ 25 tác giả", async () => {
       const authors = await bookService.getAuthors();
       assert.strictEqual(authors.length, 25);
+    });
+  });
+
+  describe("11. Kiểm thử Validation & Edge Cases", () => {
+    test("TC-32: Escape ký tự wildcard '%' không trả về toàn bộ sách", async () => {
+      const res = await bookService.searchBooks({ q: "%" });
+      assert.strictEqual(res.total, 0);
+    });
+
+    test("TC-33: Tham số category/minPrice không hợp lệ trả lỗi 400", async () => {
+      await assert.rejects(
+        () => bookService.searchBooks({ category: "abc" }),
+        (err) => err.statusCode === 400
+      );
+      await assert.rejects(
+        () => bookService.searchBooks({ minPrice: "-100" }),
+        (err) => err.statusCode === 400
+      );
+    });
+
+    test("TC-34: Truyền maxPrice='0' vẫn áp dụng bộ lọc giá <= 0", async () => {
+      const res = await bookService.searchBooks({ maxPrice: "0" });
+      assert.strictEqual(res.total, 0);
     });
   });
 });

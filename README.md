@@ -20,8 +20,8 @@
 
 ## ✨ Tính năng chính
 
-- **Tìm kiếm từ khóa thông minh:** Tìm kiếm theo tên sách, tên tác giả hoặc thể loại; hỗ trợ **tiếng Việt không dấu** (`unaccent`) và **không phân biệt chữ hoa/thường** (`ILIKE`).
-- **Lọc đa tiêu chí:** Lọc theo thể loại (`categoryId`), tác giả (`authorId`), và khoảng giá (`minPrice`, `maxPrice`).
+- **Tìm kiếm từ khóa thông minh:** Tìm kiếm theo tên sách; hỗ trợ **tiếng Việt không dấu** (`unaccent`) và **không phân biệt chữ hoa/thường** (`ILIKE`), có escape ký tự đặc biệt (`%`, `_`).
+- **Lọc đa tiêu chí:** Lọc theo thể loại (`category`), tác giả (`author`), và khoảng giá (`minPrice`, `maxPrice`).
 - **Sắp xếp linh hoạt:** Theo giá tăng/giảm dần (`price_asc`, `price_desc`) và theo tên sách A–Z / Z–A (`name_asc`, `name_desc`).
 - **Phân trang dữ liệu (Pagination):** Hỗ trợ tham số `page`, `limit` trả về đầy đủ metadata (`total`, `totalPages`).
 - **Bảo mật ứng dụng:** Sử dụng Parameterized Queries (`$1, $2...`) và Sort Whitelist để ngăn chặn hoàn toàn lỗ hổng SQL Injection.
@@ -125,7 +125,7 @@ Mở trình duyệt và truy cập: **http://localhost:5173** để sử dụng 
 | Method | Endpoint                | Mô tả                                                                                                                                |
 | :----: | :---------------------- | :----------------------------------------------------------------------------------------------------------------------------------- |
 | `GET`  | `/api/health`           | Kiểm tra trạng thái hoạt động của server                                                                                             |
-| `GET`  | `/api/books/search`     | Tìm kiếm, lọc, sắp xếp và phân trang danh sách sách (`q`, `categoryId`, `authorId`, `minPrice`, `maxPrice`, `sort`, `page`, `limit`) |
+| `GET`  | `/api/books/search`     | Tìm kiếm, lọc, sắp xếp và phân trang danh sách sách (`q`, `category`, `author`, `minPrice`, `maxPrice`, `sort`, `page`, `limit`) |
 | `GET`  | `/api/books/categories` | Lấy danh sách toàn bộ thể loại                                                                                                       |
 | `GET`  | `/api/books/authors`    | Lấy danh sách toàn bộ tác giả                                                                                                        |
 

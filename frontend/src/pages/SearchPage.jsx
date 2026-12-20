@@ -28,6 +28,7 @@ export default function SearchPage() {
   const [total, setTotal] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
   const [lastSearchedKeyword, setLastSearchedKeyword] = useState("");
+  const [hasAppliedFilters, setHasAppliedFilters] = useState(false);
 
   // UI status states
   const [isLoading, setIsLoading] = useState(false);
@@ -82,6 +83,7 @@ export default function SearchPage() {
       setTotalPages(data.totalPages || 0);
       setCurrentPage(data.page || 1);
       setLastSearchedKeyword(kw);
+      setHasAppliedFilters(Boolean(cat || auth || minP !== "" || maxP !== ""));
       setHasSearched(true);
     } catch (err) {
       setErrorMessage(err.message || "Đã có lỗi xảy ra");
@@ -134,7 +136,7 @@ export default function SearchPage() {
       <header className="page-header">
         <h1 className="header-title">📚 Cửa Hàng Sách Trực Tuyến</h1>
         <p className="header-subtitle">
-          Tìm kiếm sách dễ dàng theo tên sách, tác giả hoặc lọc theo thể loại, khoảng giá
+          Tìm kiếm sách theo tên sách, hoặc lọc theo thể loại, tác giả, khoảng giá
         </p>
       </header>
 
@@ -199,7 +201,7 @@ export default function SearchPage() {
                   ) : (
                     <>
                       Hiển thị <strong>{total}</strong> cuốn sách
-                      {(selectedCategory || selectedAuthor || minPrice || maxPrice)
+                      {hasAppliedFilters
                         ? " theo bộ lọc"
                         : " trong cửa hàng"}
                     </>
@@ -222,8 +224,13 @@ export default function SearchPage() {
             <EmptyState
               keyword={lastSearchedKeyword}
               onReset={() => {
-                handleResetFilters();
                 setKeyword("");
+                setSelectedCategory("");
+                setSelectedAuthor("");
+                setMinPrice("");
+                setMaxPrice("");
+                setSortBy("name_asc");
+                setCurrentPage(1);
                 executeSearch(1, { kw: "", cat: "", auth: "", min: "", max: "", sort: "name_asc" });
               }}
             />
